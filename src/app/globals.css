@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+  font-size: 1.5rem; /* Larger base size */
+}
+
+@theme {
+  --color-on-secondary-container: #656464;
+  --color-inverse-on-surface: #f3f0ef;
+  --color-surface-bright: #fcf9f8;
+  --color-tertiary-fixed: #e3e2e0;
+  --color-on-tertiary-fixed-variant: #464745;
+  --color-on-primary: #ffffff;
+  --color-secondary-fixed: #e4e2e1;
+  --color-surface-variant: #e5e2e1;
+  --color-outline: #7f7667;
+  --color-on-error-container: #93000a;
+  --color-on-tertiary: #ffffff;
+  --color-on-error: #ffffff;
+  --color-surface: #fcf9f8;
+  --color-on-primary-fixed: #261900;
+  --color-on-secondary-fixed: #1b1c1c;
+  --color-tertiary-container: #a5a5a3;
+  --color-secondary-container: #e4e2e1;
+  --color-surface-container-high: #eae7e7;
+  --color-inverse-primary: #e9c176;
+  --color-tertiary: #5e5f5c;
+  --color-primary: #c3922f; /* Richer cinematic gold */
+  --color-on-surface: #0a0a0a; /* Vantablack */
+  --color-on-tertiary-fixed: #1a1c1a;
+  --color-background: #ffffff;
+  --color-surface-container: #fcf9f8;
+  --color-primary-fixed: #ffdea5;
+  --color-primary-container: #8c6721; /* Richer gold */
+  --color-outline-variant: #e0d8cc;
+  --color-on-secondary-fixed-variant: #474747;
+  --color-on-surface-variant: #4e4639;
+  --color-surface-container-highest: #f3efea;
+  --color-surface-container-low: #f9f6f3;
+  --color-error-container: #ffdad6;
+  --color-secondary-fixed-dim: #c8c6c5;
+  --color-on-primary-fixed-variant: #5d4201;
+  --color-on-secondary: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-inverse-surface: #101010; /* Ultra deep black */
+  --color-on-tertiary-container: #3a3b39;
+  --color-primary-fixed-dim: #e9c176;
+  --color-surface-dim: #ebe5e0;
+  --color-tertiary-fixed-dim: #c7c6c4;
+  --color-on-primary-container: #4e3700;
+  --color-surface-tint: #c3922f;
+  --color-secondary: #5f5e5e;
+  --color-error: #ba1a1a;
+  --color-on-background: #0a0a0a;
+
+  --font-headline: var(--font-noto), serif;
+  --font-body: var(--font-manrope), sans-serif;
+  --font-label: var(--font-manrope), sans-serif;
+
+  --radius: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
+
+  --animate-float: float-subtle 6s ease-in-out infinite;
+  --animate-shimmer: shimmer-text 5s linear infinite;
+
+  @keyframes float-subtle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes shimmer-text {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .text-shadow-elegant {
+    text-shadow: 0 4px 12px rgba(10, 10, 10, 0.15);
+  }
+  .animate-text-gradient {
+    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-container), var(--color-primary));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer-text 5s linear infinite;
+  }
+  .nav-link {
+    position: relative;
+    display: inline-block;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: currentColor;
+    transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .service-grid {
+    perspective: 1200px;
+  }
+  .service-card {
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+    transform-style: preserve-3d;
+  }
+  .service-card:hover {
+    transform: translateY(-8px) rotateX(4deg) rotateY(-4deg);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  .service-card-inner {
+    transform: translateZ(20px);
+  }
+
+  .shimmer-premium::after {
+    content: "";
+    position: absolute;
+    top: -150%;
+    left: -150%;
+    width: 300%;
+    height: 300%;
+    background: linear-gradient(45deg, transparent 45%, rgba(255,255,255,0.1) 50%, transparent 55%);
+    transition: all 0.8s ease;
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+  .shimmer-premium:hover::after {
+    top: -50%;
+    left: -50%;
+  }
+  .parallax-bg {
+    transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .service-card:hover .parallax-bg {
+    transform: scale(1.15) translateZ(10px);
+  }
+}
